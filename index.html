@@ -1,0 +1,1585 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EventHub Brasil - Encontre e Divulgue Eventos</title>
+    
+    <!-- Meta Tags para SEO e Redes Sociais -->
+    <meta name="description" content="Plataforma completa para encontrar e divulgar eventos de todas as categorias no Brasil"/>
+    <meta property="og:title" content="EventHub Brasil - Encontre e Divulgue Eventos"/>
+    <meta property="og:description" content="Conecte-se com eventos incríveis ou divulgue o seu próprio evento"/>
+    <meta property="og:url" content="https://www.onspace.ai"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="OnSpace.AI"/>
+    <meta property="og:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9b1rrj.jpg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="EventHub Brasil - Encontre e Divulgue Eventos"/>
+    <meta name="twitter:description" content="Conecte-se com eventos incríveis ou divulgue o seu próprio evento"/>
+    <meta name="twitter:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9b1rrj.jpg"/>
+    <meta name="twitter:url" content="https://www.onspace.ai"/>
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white p-2 rounded-full">
+                        <i class="fas fa-calendar-star text-purple-600 text-xl"></i>
+                    </div>
+                    <h1 class="text-white text-2xl font-bold">EventHub Brasil</h1>
+                </div>
+                <nav class="hidden md:flex items-center space-x-6">
+                    <button onclick="showSection(&#39;home&#39;)" class="text-white hover:text-purple-200 transition-colors">Início</button>
+                    <button onclick="showSection(&#39;events&#39;)" class="text-white hover:text-purple-200 transition-colors">Eventos</button>
+                    <button onclick="showSection(&#39;create-event&#39;)" class="text-white hover:text-purple-200 transition-colors">Criar Evento</button>
+                    <button onclick="showSection(&#39;my-events&#39;)" class="text-white hover:text-purple-200 transition-colors">Meus Eventos</button>
+                </nav>
+                <div class="flex items-center space-x-3">
+                    <button id="loginBtn" onclick="showLogin()" class="text-white hover:text-purple-200 transition-colors">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Entrar
+                    </button>
+                    <button id="userProfile" onclick="showProfile()" class="hidden text-white hover:text-purple-200 transition-colors">
+                        <i class="fas fa-user-circle mr-2"></i><span id="userNameHeader"></span>
+                    </button>
+                    <button id="logoutBtn" onclick="logout()" class="hidden text-white hover:text-purple-200 transition-colors">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Home -->
+    <section id="home" class="active-section">
+        <!-- Hero Section -->
+        <div class="gradient-bg py-20">
+            <div class="container mx-auto px-4 text-center">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-5xl md:text-6xl font-bold text-white mb-6 floating">
+                        Conecte-se aos Melhores Eventos
+                    </h2>
+                    <p class="text-xl text-purple-100 mb-8 leading-relaxed">
+                        Descubra eventos incríveis na sua cidade ou divulgue o seu próprio evento para milhares de pessoas
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showRegister()" class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold hover:bg-purple-50 transition-all transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-user-plus mr-2"></i>Criar Conta Grátis
+                        </button>
+                        <button onclick="showSection(&#39;events&#39;)" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-all transform hover:scale-105">
+                            <i class="fas fa-search mr-2"></i>Explorar Eventos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categorias em Destaque -->
+        <div class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center text-gray-800 mb-12">Categorias de Eventos</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                    <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl card-hover cursor-pointer" onclick="filterEvents(&#39;esporte&#39;)">
+                        <i class="fas fa-dumbbell text-4xl text-blue-600 mb-4"></i>
+                        <h4 class="font-semibold text-gray-800">Esporte</h4>
+                    </div>
+                    <div class="text-center p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-xl card-hover cursor-pointer" onclick="filterEvents(&#39;saude&#39;)">
+                        <i class="fas fa-heartbeat text-4xl text-green-600 mb-4"></i>
+                        <h4 class="font-semibold text-gray-800">Saúde</h4>
+                    </div>
+                    <div class="text-center p-6 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl card-hover cursor-pointer" onclick="filterEvents(&#39;educacao&#39;)">
+                        <i class="fas fa-graduation-cap text-4xl text-yellow-600 mb-4"></i>
+                        <h4 class="font-semibold text-gray-800">Educação</h4>
+                    </div>
+                    <div class="text-center p-6 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl card-hover cursor-pointer" onclick="filterEvents(&#39;sociedade&#39;)">
+                        <i class="fas fa-hands-helping text-4xl text-purple-600 mb-4"></i>
+                        <h4 class="font-semibold text-gray-800">Sociedade</h4>
+                    </div>
+                    <div class="text-center p-6 bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl card-hover cursor-pointer" onclick="filterEvents(&#39;religioso&#39;)">
+                        <i class="fas fa-pray text-4xl text-indigo-600 mb-4"></i>
+                        <h4 class="font-semibold text-gray-800">Religioso</h4>
+                    </div>
+                    <div class="text-center p-6 bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl card-hover cursor-pointer" onclick="filterEvents(&#39;festa&#39;)">
+                        <i class="fas fa-glass-cheers text-4xl text-pink-600 mb-4"></i>
+                        <h4 class="font-semibold text-gray-800">Festa +18</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Eventos em Destaque -->
+        <div class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center text-gray-800 mb-12">Eventos em Destaque</h3>
+                <div id="featuredEvents" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Eventos serão carregados dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Eventos -->
+    <section id="events" class="hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Encontrar Eventos</h2>
+                
+                <!-- Filtros -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <select id="categoryFilter" class="border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <option value="">Todas as categorias</option>
+                        <option value="esporte">Esporte</option>
+                        <option value="saude">Saúde</option>
+                        <option value="educacao">Educação</option>
+                        <option value="sociedade">Ações Sociedade e Cidadania</option>
+                        <option value="religioso">Eventos Religiosos</option>
+                        <option value="festa">Festa +18</option>
+                    </select>
+                    <input type="text" id="locationFilter" placeholder="Localização" class="border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                    <button onclick="applyFilters()" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-search mr-2"></i>Buscar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista de Eventos -->
+            <div id="eventsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Eventos serão carregados dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Criar Evento -->
+    <section id="create-event" class="hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Divulgar Evento</h2>
+                
+                <form id="eventForm" class="space-y-6">
+                    <!-- Categoria -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Categoria do Evento *</label>
+                        <select id="eventCategory" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="">Selecione uma categoria</option>
+                            <option value="esporte">Esporte</option>
+                            <option value="saude">Saúde</option>
+                            <option value="educacao">Educação</option>
+                            <option value="sociedade">Ações Sociedade e Cidadania</option>
+                            <option value="religioso">Eventos Religiosos</option>
+                            <option value="festa">Festa +18</option>
+                        </select>
+                    </div>
+
+                    <!-- Nome do Evento -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nome do Evento *</label>
+                        <input type="text" id="eventName" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Digite o nome do evento"/>
+                    </div>
+
+                    <!-- Descrição -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Descrição *</label>
+                        <textarea id="eventDescription" required="" rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Descreva sobre o evento, open bar, comidas e atrações..."></textarea>
+                    </div>
+
+                    <!-- Data e Horário -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Data *</label>
+                            <input type="date" id="eventDate" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Horário *</label>
+                            <input type="time" id="eventTime" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                        </div>
+                    </div>
+
+                    <!-- Localização -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Localização *</label>
+                        <input type="text" id="eventLocation" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Endereço completo do evento"/>
+                    </div>
+
+                    <!-- Valores (Opcional) -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Informações de Valores (Opcional)</label>
+                        <textarea id="eventPricing" rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Informações sobre lotes, preços de pulseiras ou ingressos..."></textarea>
+                    </div>
+
+                    <!-- Organização -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Organização *</label>
+                        <input type="text" id="eventOrganizer" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Nome da organização responsável"/>
+                    </div>
+
+                    <!-- WhatsApp do Organizador -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">WhatsApp para Contato *</label>
+                        <input type="tel" id="eventWhatsApp" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="(11) 99999-9999"/>
+                    </div>
+
+                    <!-- Opções de Notificação -->
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-3">Configurações de Notificação</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="emailNotification" checked="" class="mr-3 text-purple-600 focus:ring-purple-500"/>
+                                <span class="text-sm text-gray-700">Receber notificação por email no dia do evento</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="whatsappNotification" checked="" class="mr-3 text-purple-600 focus:ring-purple-500"/>
+                                <span class="text-sm text-gray-700">Receber notificação por WhatsApp no dia do evento</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Botão Submit -->
+                    <div class="text-center pt-6">
+                        <button type="submit" class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-full font-semibold hover:from-purple-700 hover:to-blue-700 transition-all transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-calendar-plus mr-2"></i>Criar e Divulgar Evento
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Meus Eventos -->
+    <section id="my-events" class="hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Meus Eventos</h2>
+                
+                <!-- Tabs -->
+                <div class="flex border-b border-gray-200 mb-6">
+                    <button onclick="showMyEventsTab(&#39;interested&#39;)" id="interestedTab" class="px-6 py-3 text-purple-600 border-b-2 border-purple-600 font-semibold">
+                        <i class="fas fa-heart mr-2"></i>Eventos de Interesse
+                    </button>
+                    <button onclick="showMyEventsTab(&#39;created&#39;)" id="createdTab" class="px-6 py-3 text-gray-500 hover:text-purple-600 font-semibold">
+                        <i class="fas fa-calendar-plus mr-2"></i>Eventos Criados
+                    </button>
+                    <button onclick="showNotificationSettings()" class="px-6 py-3 text-gray-500 hover:text-purple-600 font-semibold ml-auto">
+                        <i class="fas fa-bell mr-2"></i>Notificações
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conteúdo dos Eventos -->
+            <div id="myEventsContent">
+                <!-- Será carregado dinamicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Entrar</h3>
+                <button onclick="closeModal(&#39;loginModal&#39;)" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">E-mail</label>
+                    <input type="email" id="loginEmail" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Senha</label>
+                    <input type="password" id="loginPassword" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+                <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Entrar
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Não tem conta? 
+                    <button onclick="showRegister()" class="text-purple-600 hover:text-purple-700 font-semibold">Criar conta</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div id="registerModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Criar Conta</h3>
+                <button onclick="closeModal(&#39;registerModal&#39;)" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="registerForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+                    <input type="text" id="registerName" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">E-mail</label>
+                    <input type="email" id="registerEmail" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Senha</label>
+                    <input type="password" id="registerPassword" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Telefone (WhatsApp)</label>
+                    <input type="tel" id="registerPhone" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="(11) 99999-9999"/>
+                </div>
+                
+                <!-- Questionário -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 mb-3">Qual seu objetivo principal?</h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="objective" value="find" required="" class="mr-3 text-purple-600 focus:ring-purple-500"/>
+                            <span class="text-sm text-gray-700">Encontrar eventos</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="objective" value="promote" required="" class="mr-3 text-purple-600 focus:ring-purple-500"/>
+                            <span class="text-sm text-gray-700">Divulgar eventos</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="objective" value="both" required="" class="mr-3 text-purple-600 focus:ring-purple-500"/>
+                            <span class="text-sm text-gray-700">Ambos</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-user-plus mr-2"></i>Criar Conta
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Já tem conta? 
+                    <button onclick="showLogin()" class="text-purple-600 hover:text-purple-700 font-semibold">Fazer login</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Perfil -->
+    <div id="profileModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Meu Perfil</h3>
+                <button onclick="closeModal(&#39;profileModal&#39;)" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="profileContent" class="space-y-4">
+                <!-- Conteúdo será carregado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Interesse -->
+    <div id="interestModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-lg">
+            <div class="text-center">
+                <div class="mb-6">
+                    <div class="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-check text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Interesse Confirmado!</h3>
+                    <p class="text-gray-600">Você será notificado sobre este evento.</p>
+                </div>
+                
+                <div id="interestEventDetails" class="bg-gray-50 rounded-lg p-4 mb-6 text-left">
+                    <!-- Detalhes do evento serão inseridos aqui -->
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="closeModal(&#39;interestModal&#39;)" class="flex-1 bg-gray-500 text-white py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors">
+                        <i class="fas fa-times mr-2"></i>Fechar
+                    </button>
+                    <button onclick="showSection(&#39;my-events&#39;); closeModal(&#39;interestModal&#39;)" class="flex-1 bg-purple-600 text-white py-3 px-6 rounded-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-calendar mr-2"></i>Ver Meus Eventos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Editar Evento -->
+    <div id="editEventModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Editar Evento</h3>
+                <button onclick="closeModal(&#39;editEventModal&#39;)" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="editEventForm" class="space-y-6">
+                <input type="hidden" id="editEventId"/>
+                
+                <!-- Categoria -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Categoria do Evento *</label>
+                    <select id="editEventCategory" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <option value="">Selecione uma categoria</option>
+                        <option value="esporte">Esporte</option>
+                        <option value="saude">Saúde</option>
+                        <option value="educacao">Educação</option>
+                        <option value="sociedade">Ações Sociedade e Cidadania</option>
+                        <option value="religioso">Eventos Religiosos</option>
+                        <option value="festa">Festa +18</option>
+                    </select>
+                </div>
+
+                <!-- Nome do Evento -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome do Evento *</label>
+                    <input type="text" id="editEventName" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+
+                <!-- Descrição -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Descrição *</label>
+                    <textarea id="editEventDescription" required="" rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+                </div>
+
+                <!-- Data e Horário -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Data *</label>
+                        <input type="date" id="editEventDate" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Horário *</label>
+                        <input type="time" id="editEventTime" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                    </div>
+                </div>
+
+                <!-- Localização -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Localização *</label>
+                    <input type="text" id="editEventLocation" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+
+                <!-- Valores -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Informações de Valores (Opcional)</label>
+                    <textarea id="editEventPricing" rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+                </div>
+
+                <!-- Organização -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Organização *</label>
+                    <input type="text" id="editEventOrganizer" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+
+                <!-- WhatsApp -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">WhatsApp para Contato *</label>
+                    <input type="tel" id="editEventWhatsApp" required="" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-purple-500 focus:border-transparent"/>
+                </div>
+
+                <!-- Botões -->
+                <div class="flex gap-4 pt-6">
+                    <button type="button" onclick="deleteEvent()" class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition-colors">
+                        <i class="fas fa-trash mr-2"></i>Excluir Evento
+                    </button>
+                    <button type="button" onclick="closeModal(&#39;editEventModal&#39;)" class="flex-1 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-save mr-2"></i>Salvar Alterações
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Configurações de Notificação -->
+    <div id="notificationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Configurações de Notificação</h3>
+                <button onclick="closeModal(&#39;notificationModal&#39;)" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-blue-800 mb-3">
+                        <i class="fas fa-envelope mr-2"></i>Notificações por Email
+                    </h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="emailEventDay" checked="" class="mr-3 text-blue-600"/>
+                            <span class="text-sm text-gray-700">No dia do evento (8h da manhã)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="emailDayBefore" class="mr-3 text-blue-600"/>
+                            <span class="text-sm text-gray-700">1 dia antes do evento</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="emailWeekBefore" class="mr-3 text-blue-600"/>
+                            <span class="text-sm text-gray-700">1 semana antes do evento</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-green-800 mb-3">
+                        <i class="fab fa-whatsapp mr-2"></i>Notificações por WhatsApp
+                    </h4>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" id="whatsappEventDay" checked="" class="mr-3 text-green-600"/>
+                            <span class="text-sm text-gray-700">No dia do evento (2h antes)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="whatsappDayBefore" class="mr-3 text-green-600"/>
+                            <span class="text-sm text-gray-700">1 dia antes do evento</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-purple-800 mb-3">
+                        <i class="fas fa-bell mr-2"></i>Lembretes Personalizados
+                    </h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Horário Email</label>
+                            <input type="time" value="08:00" class="w-full border border-gray-300 rounded px-3 py-2"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Antecedência WhatsApp</label>
+                            <select class="w-full border border-gray-300 rounded px-3 py-2">
+                                <option value="2">2 horas antes</option>
+                                <option value="4">4 horas antes</option>
+                                <option value="6">6 horas antes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 pt-4">
+                    <button onclick="closeModal(&#39;notificationModal&#39;)" class="flex-1 bg-gray-500 text-white py-3 rounded-lg hover:bg-gray-600 transition-colors">
+                        Cancelar
+                    </button>
+                    <button onclick="saveNotificationSettings()" class="flex-1 bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                        <i class="fas fa-save mr-2"></i>Salvar Configurações
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-purple-600 p-2 rounded-full">
+                            <i class="fas fa-calendar-star text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">EventHub Brasil</h3>
+                    </div>
+                    <p class="text-gray-300">A plataforma que conecta pessoas aos melhores eventos do Brasil.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Categorias</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Esporte</li>
+                        <li>Saúde</li>
+                        <li>Educação</li>
+                        <li>Sociedade e Cidadania</li>
+                        <li>Eventos Religiosos</li>
+                        <li>Festa +18</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contato</h4>
+                    <p class="text-gray-300 mb-2">
+                        <i class="fas fa-envelope mr-2"></i>contato@eventhub.com.br
+                    </p>
+                    <p class="text-gray-300">
+                        <i class="fas fa-phone mr-2"></i>(11) 9999-9999
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>© 2024 EventHub Brasil. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de gerenciamento de dados local
+        class EventHub {
+            constructor() {
+                this.users = JSON.parse(localStorage.getItem('eventhub_users') || '[]');
+                this.events = JSON.parse(localStorage.getItem('eventhub_events') || '[]');
+                this.interests = JSON.parse(localStorage.getItem('eventhub_interests') || '[]');
+                this.notifications = JSON.parse(localStorage.getItem('eventhub_notifications') || '{}');
+                this.currentUser = JSON.parse(localStorage.getItem('eventhub_current_user') || 'null');
+                this.initializeApp();
+            }
+
+            initializeApp() {
+                this.cleanExpiredEvents();
+                this.updateUserInterface();
+                this.loadFeaturedEvents();
+                this.setupEventListeners();
+                
+                // Dados de exemplo se não houver eventos
+                if (this.events.length === 0) {
+                    this.addSampleEvents();
+                }
+                
+                // Verificar notificações pendentes
+                this.checkPendingNotifications();
+            }
+
+            cleanExpiredEvents() {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0); // Reset to start of day for accurate comparison
+                
+                const initialEventCount = this.events.length;
+                
+                // Remove eventos expirados
+                this.events = this.events.filter(event => {
+                    const eventDate = new Date(event.date);
+                    eventDate.setHours(0, 0, 0, 0);
+                    return eventDate >= today;
+                });
+                
+                // Remove interesses de eventos expirados
+                const validEventIds = this.events.map(e => e.id);
+                this.interests = this.interests.filter(interest => 
+                    validEventIds.includes(interest.eventId)
+                );
+                
+                // Salvar mudanças se houve remoções
+                if (this.events.length !== initialEventCount) {
+                    this.saveEvents();
+                    this.saveInterests();
+                    console.log(`Removidos ${initialEventCount - this.events.length} eventos expirados`);
+                }
+            }
+
+            addSampleEvents() {
+                const today = new Date();
+                const tomorrow = new Date(today);
+                tomorrow.setDate(today.getDate() + 1);
+                const nextWeek = new Date(today);
+                nextWeek.setDate(today.getDate() + 7);
+                
+                const sampleEvents = [
+                    {
+                        id: 1,
+                        name: "Corrida Solidária 2024",
+                        category: "esporte",
+                        description: "Corrida de 5km em prol de instituições de caridade. Vem com a gente!",
+                        date: tomorrow.toISOString().split('T')[0],
+                        time: "07:00",
+                        location: "Parque do Ibirapuera, São Paulo - SP",
+                        organizer: "Runners SP",
+                        whatsapp: "11999999999",
+                        pricing: "Inscrição: R$ 35,00 - Inclui kit corrida e lanche",
+                        createdBy: "admin"
+                    },
+                    {
+                        id: 2,
+                        name: "Palestra: Alimentação Saudável",
+                        category: "saude",
+                        description: "Workshop sobre nutrição e hábitos alimentares saudáveis com nutrióloga especializada.",
+                        date: "2024-12-20",
+                        time: "19:00",
+                        location: "Centro de Convenções, Rio de Janeiro - RJ",
+                        organizer: "Vida Saudável RJ",
+                        whatsapp: "21988888888",
+                        pricing: "Gratuito",
+                        createdBy: "admin"
+                    },
+                    {
+                        id: 3,
+                        name: "Festa de Ano Novo +18",
+                        category: "festa",
+                        description: "Festa exclusiva +18 com open bar premium, DJ internacional e muito mais!",
+                        date: "2024-12-31",
+                        time: "22:00",
+                        location: "Espaço Eventos Premium, Belo Horizonte - MG",
+                        organizer: "Night Events",
+                        whatsapp: "31977777777",
+                        pricing: "1º Lote: R$ 120,00 | 2º Lote: R$ 150,00",
+                        createdBy: "admin"
+                    }
+                ];
+                
+                this.events = sampleEvents;
+                this.saveEvents();
+            }
+
+            setupEventListeners() {
+                // Formulário de login
+                document.getElementById('loginForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleLogin();
+                });
+
+                // Formulário de registro
+                document.getElementById('registerForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleRegister();
+                });
+
+                // Formulário de evento
+                document.getElementById('eventForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleCreateEvent();
+                });
+
+                // Formulário de edição
+                document.getElementById('editEventForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleEditEvent();
+                });
+
+                // Filtros de eventos
+                document.getElementById('categoryFilter').addEventListener('change', () => {
+                    this.loadEvents();
+                });
+            }
+
+            // Gerenciamento de usuários
+            handleLogin() {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                const user = this.users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    this.currentUser = user;
+                    localStorage.setItem('eventhub_current_user', JSON.stringify(user));
+                    this.updateUserInterface();
+                    this.closeModal('loginModal');
+                    this.showNotification('Login realizado com sucesso!', 'success');
+                } else {
+                    this.showNotification('Email ou senha incorretos!', 'error');
+                }
+            }
+
+            handleRegister() {
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const phone = document.getElementById('registerPhone').value;
+                const objective = document.querySelector('input[name="objective"]:checked').value;
+
+                // Verificar se email já existe
+                if (this.users.find(u => u.email === email)) {
+                    this.showNotification('Este email já está cadastrado!', 'error');
+                    return;
+                }
+
+                const newUser = {
+                    id: Date.now(),
+                    name,
+                    email,
+                    password,
+                    phone,
+                    objective,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.users.push(newUser);
+                this.saveUsers();
+                
+                this.currentUser = newUser;
+                localStorage.setItem('eventhub_current_user', JSON.stringify(newUser));
+                
+                this.updateUserInterface();
+                this.closeModal('registerModal');
+                this.showNotification('Conta criada com sucesso!', 'success');
+            }
+
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('eventhub_current_user');
+                this.updateUserInterface();
+                this.showNotification('Logout realizado com sucesso!', 'success');
+                this.showSection('home');
+            }
+
+            updateUserInterface() {
+                const loginBtn = document.getElementById('loginBtn');
+                const userProfile = document.getElementById('userProfile');
+                const logoutBtn = document.getElementById('logoutBtn');
+                const userNameHeader = document.getElementById('userNameHeader');
+
+                if (this.currentUser) {
+                    loginBtn.classList.add('hidden');
+                    userProfile.classList.remove('hidden');
+                    logoutBtn.classList.remove('hidden');
+                    userNameHeader.textContent = this.currentUser.name.split(' ')[0];
+                } else {
+                    loginBtn.classList.remove('hidden');
+                    userProfile.classList.add('hidden');
+                    logoutBtn.classList.add('hidden');
+                }
+            }
+
+            // Gerenciamento de eventos
+            handleCreateEvent() {
+                if (!this.currentUser) {
+                    this.showNotification('Você precisa estar logado para criar eventos!', 'error');
+                    this.showLogin();
+                    return;
+                }
+
+                const eventData = {
+                    id: Date.now(),
+                    name: document.getElementById('eventName').value,
+                    category: document.getElementById('eventCategory').value,
+                    description: document.getElementById('eventDescription').value,
+                    date: document.getElementById('eventDate').value,
+                    time: document.getElementById('eventTime').value,
+                    location: document.getElementById('eventLocation').value,
+                    pricing: document.getElementById('eventPricing').value || 'Não informado',
+                    organizer: document.getElementById('eventOrganizer').value,
+                    whatsapp: document.getElementById('eventWhatsApp').value,
+                    emailNotification: document.getElementById('emailNotification').checked,
+                    whatsappNotification: document.getElementById('whatsappNotification').checked,
+                    createdBy: this.currentUser.id,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.events.push(eventData);
+                this.saveEvents();
+                
+                // Limpar formulário
+                document.getElementById('eventForm').reset();
+                
+                this.showNotification('Evento criado e divulgado com sucesso!', 'success');
+                this.showSection('events');
+                this.loadEvents();
+                
+                // Simular configuração de notificações
+                this.scheduleEventNotifications(eventData);
+            }
+
+            handleEditEvent() {
+                const eventId = parseInt(document.getElementById('editEventId').value);
+                const event = this.events.find(e => e.id === eventId);
+                
+                if (!event || event.createdBy !== this.currentUser.id) {
+                    this.showNotification('Você não tem permissão para editar este evento!', 'error');
+                    return;
+                }
+
+                // Atualizar dados do evento
+                event.name = document.getElementById('editEventName').value;
+                event.category = document.getElementById('editEventCategory').value;
+                event.description = document.getElementById('editEventDescription').value;
+                event.date = document.getElementById('editEventDate').value;
+                event.time = document.getElementById('editEventTime').value;
+                event.location = document.getElementById('editEventLocation').value;
+                event.pricing = document.getElementById('editEventPricing').value || 'Não informado';
+                event.organizer = document.getElementById('editEventOrganizer').value;
+                event.whatsapp = document.getElementById('editEventWhatsApp').value;
+                event.updatedAt = new Date().toISOString();
+
+                this.saveEvents();
+                this.closeModal('editEventModal');
+                this.showNotification('Evento atualizado com sucesso!', 'success');
+                
+                // Recarregar a visualização atual
+                this.loadMyEvents('created');
+                this.loadEvents();
+                this.loadFeaturedEvents();
+            }
+
+            editEvent(eventId) {
+                const event = this.events.find(e => e.id === eventId);
+                
+                if (!event || event.createdBy !== this.currentUser.id) {
+                    this.showNotification('Você não tem permissão para editar este evento!', 'error');
+                    return;
+                }
+
+                // Preencher o formulário de edição
+                document.getElementById('editEventId').value = event.id;
+                document.getElementById('editEventName').value = event.name;
+                document.getElementById('editEventCategory').value = event.category;
+                document.getElementById('editEventDescription').value = event.description;
+                document.getElementById('editEventDate').value = event.date;
+                document.getElementById('editEventTime').value = event.time;
+                document.getElementById('editEventLocation').value = event.location;
+                document.getElementById('editEventPricing').value = event.pricing === 'Não informado' ? '' : event.pricing;
+                document.getElementById('editEventOrganizer').value = event.organizer;
+                document.getElementById('editEventWhatsApp').value = event.whatsapp;
+
+                // Mostrar modal de edição
+                document.getElementById('editEventModal').classList.remove('hidden');
+            }
+
+            deleteEvent() {
+                const eventId = parseInt(document.getElementById('editEventId').value);
+                
+                if (confirm('Tem certeza que deseja excluir este evento? Esta ação não pode ser desfeita.')) {
+                    // Remover evento
+                    this.events = this.events.filter(e => e.id !== eventId);
+                    
+                    // Remover interesses relacionados
+                    this.interests = this.interests.filter(i => i.eventId !== eventId);
+                    
+                    this.saveEvents();
+                    this.saveInterests();
+                    
+                    this.closeModal('editEventModal');
+                    this.showNotification('Evento excluído com sucesso!', 'success');
+                    
+                    // Recarregar visualizações
+                    this.loadMyEvents('created');
+                    this.loadEvents();
+                    this.loadFeaturedEvents();
+                }
+            }
+
+            // Gerenciamento de interesses
+            addInterest(eventId) {
+                if (!this.currentUser) {
+                    this.showNotification('Você precisa estar logado!', 'error');
+                    this.showLogin();
+                    return;
+                }
+
+                const interest = {
+                    userId: this.currentUser.id,
+                    eventId: eventId,
+                    createdAt: new Date().toISOString()
+                };
+
+                // Verificar se já tem interesse
+                if (this.interests.find(i => i.userId === this.currentUser.id && i.eventId === eventId)) {
+                    this.showNotification('Você já demonstrou interesse neste evento!', 'info');
+                    return;
+                }
+
+                this.interests.push(interest);
+                this.saveInterests();
+
+                const event = this.events.find(e => e.id === eventId);
+                this.scheduleEventNotifications(event);
+                
+                // Mostrar modal de confirmação
+                this.showInterestConfirmation(event);
+            }
+
+            showInterestConfirmation(event) {
+                const modal = document.getElementById('interestModal');
+                const detailsDiv = document.getElementById('interestEventDetails');
+                
+                detailsDiv.innerHTML = `
+                    <h4 class="font-semibold text-gray-800 mb-2">${event.name}</h4>
+                    <div class="space-y-1 text-sm text-gray-600">
+                        <p><i class="fas fa-calendar mr-2"></i>${new Date(event.date).toLocaleDateString('pt-BR')} às ${event.time}</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>${event.location}</p>
+                        <p><i class="fas fa-user mr-2"></i>${event.organizer}</p>
+                    </div>
+                `;
+                
+                modal.classList.remove('hidden');
+            }
+
+            scheduleEventNotifications(event) {
+                if (!this.currentUser) return;
+                
+                const eventDate = new Date(event.date + ' ' + event.time);
+                const now = new Date();
+                
+                // Agendar notificações (simulado)
+                console.log('Notificações agendadas para:', event.name);
+                console.log('Data do evento:', eventDate);
+                
+                // Simular notificação do dia
+                if (eventDate.toDateString() === now.toDateString()) {
+                    setTimeout(() => {
+                        this.sendEventNotification(event);
+                    }, 2000);
+                }
+            }
+
+            sendEventNotification(event) {
+                // Simular envio de notificação
+                this.showNotification(`Lembrete: ${event.name} acontece hoje às ${event.time}!`, 'info');
+                
+                // Log das notificações (em produção seria enviado para backend)
+                console.log('Notificação enviada:', {
+                    event: event.name,
+                    user: this.currentUser.email,
+                    type: 'event_reminder',
+                    timestamp: new Date().toISOString()
+                });
+            }
+
+            checkPendingNotifications() {
+                if (!this.currentUser) return;
+                
+                const today = new Date().toDateString();
+                const userInterests = this.interests.filter(i => i.userId === this.currentUser.id);
+                
+                userInterests.forEach(interest => {
+                    const event = this.events.find(e => e.id === interest.eventId);
+                    if (event && new Date(event.date).toDateString() === today) {
+                        setTimeout(() => {
+                            this.sendEventNotification(event);
+                        }, 5000);
+                    }
+                });
+            }
+
+            loadEvents(filter = null) {
+                const eventsList = document.getElementById('eventsList');
+                let eventsToShow = [...this.events];
+
+                // Aplicar filtros
+                if (filter) {
+                    eventsToShow = eventsToShow.filter(event => event.category === filter);
+                }
+
+                const categoryFilter = document.getElementById('categoryFilter')?.value;
+                const locationFilter = document.getElementById('locationFilter')?.value;
+
+                if (categoryFilter) {
+                    eventsToShow = eventsToShow.filter(event => event.category === categoryFilter);
+                }
+
+                if (locationFilter) {
+                    eventsToShow = eventsToShow.filter(event => 
+                        event.location.toLowerCase().includes(locationFilter.toLowerCase())
+                    );
+                }
+
+                // Ordenar por data
+                eventsToShow.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                eventsList.innerHTML = eventsToShow.map(event => this.createEventCard(event)).join('');
+            }
+
+            loadFeaturedEvents() {
+                const featuredEvents = document.getElementById('featuredEvents');
+                const recentEvents = this.events.slice(-3).reverse();
+                featuredEvents.innerHTML = recentEvents.map(event => this.createEventCard(event)).join('');
+            }
+
+            loadMyEvents(tab) {
+                // Limpar eventos expirados antes de carregar
+                this.cleanExpiredEvents();
+                
+                const content = document.getElementById('myEventsContent');
+                
+                if (!this.currentUser) {
+                    content.innerHTML = `
+                        <div class="text-center py-12">
+                            <i class="fas fa-user-slash text-6xl text-gray-300 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-gray-600 mb-2">Faça login para ver seus eventos</h3>
+                            <button onclick="showLogin()" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Fazer Login
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                if (tab === 'interested') {
+                    const userInterests = this.interests.filter(i => i.userId === this.currentUser.id);
+                    const interestedEvents = userInterests.map(interest => 
+                        this.events.find(e => e.id === interest.eventId)
+                    ).filter(Boolean);
+                    
+                    if (interestedEvents.length === 0) {
+                        content.innerHTML = `
+                            <div class="text-center py-12">
+                                <i class="fas fa-heart text-6xl text-gray-300 mb-4"></i>
+                                <h3 class="text-xl font-semibold text-gray-600 mb-2">Nenhum evento de interesse ainda</h3>
+                                <p class="text-gray-500 mb-6">Explore eventos e demonstre interesse para vê-los aqui!</p>
+                                <button onclick="showSection('events')" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                                    <i class="fas fa-search mr-2"></i>Explorar Eventos
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        content.innerHTML = `
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${interestedEvents.map(event => this.createEventCard(event, true)).join('')}
+                            </div>
+                        `;
+                    }
+                } else if (tab === 'created') {
+                    const createdEvents = this.events.filter(e => e.createdBy === this.currentUser.id);
+                    
+                    if (createdEvents.length === 0) {
+                        content.innerHTML = `
+                            <div class="text-center py-12">
+                                <i class="fas fa-calendar-plus text-6xl text-gray-300 mb-4"></i>
+                                <h3 class="text-xl font-semibold text-gray-600 mb-2">Nenhum evento criado ainda</h3>
+                                <p class="text-gray-500 mb-6">Crie seu primeiro evento e comece a divulgar!</p>
+                                <button onclick="showSection('create-event')" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                                    <i class="fas fa-plus mr-2"></i>Criar Evento
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        content.innerHTML = `
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${createdEvents.map(event => this.createEventCard(event, false, true)).join('')}
+                            </div>
+                        `;
+                    }
+                }
+            }
+
+            createEventCard(event, isInterested = false, isOwner = false) {
+                const categoryIcons = {
+                    esporte: 'fas fa-dumbbell text-blue-600',
+                    saude: 'fas fa-heartbeat text-green-600',
+                    educacao: 'fas fa-graduation-cap text-yellow-600',
+                    sociedade: 'fas fa-hands-helping text-purple-600',
+                    religioso: 'fas fa-pray text-indigo-600',
+                    festa: 'fas fa-glass-cheers text-pink-600'
+                };
+
+                const categoryNames = {
+                    esporte: 'Esporte',
+                    saude: 'Saúde',
+                    educacao: 'Educação',
+                    sociedade: 'Sociedade',
+                    religioso: 'Religioso',
+                    festa: 'Festa +18'
+                };
+
+                const eventDate = new Date(event.date);
+                const formattedDate = eventDate.toLocaleDateString('pt-BR');
+                const hasInterest = this.currentUser && this.interests.find(i => 
+                    i.userId === this.currentUser.id && i.eventId === event.id
+                );
+
+                let actionButtons = '';
+                
+                if (isOwner) {
+                    const interestCount = this.interests.filter(i => i.eventId === event.id).length;
+                    actionButtons = `
+                        <div class="bg-green-50 p-3 rounded-lg mb-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-green-700">
+                                    <i class="fas fa-heart mr-1"></i>${interestCount} pessoas interessadas
+                                </span>
+                                <span class="text-xs text-green-600">Seu evento</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="editEvent(${event.id})" class="bg-blue-600 text-white py-2 px-3 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="contactWhatsApp('${event.whatsapp}', '${event.name}', 'owner')" class="bg-green-600 text-white py-2 px-3 rounded-lg hover:bg-green-700 transition-colors text-sm">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                            <button onclick="showEventDetails(${event.id})" class="bg-purple-600 text-white py-2 px-3 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    `;
+                } else if (hasInterest) {
+                    actionButtons = `
+                        <div class="bg-green-50 p-3 rounded-lg mb-4">
+                            <span class="text-sm text-green-700">
+                                <i class="fas fa-check-circle mr-2"></i>Você tem interesse neste evento
+                            </span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="contactWhatsApp('${event.whatsapp}', '${event.name}', 'participant')" class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors text-sm">
+                                <i class="fab fa-whatsapp mr-1"></i>Contatar
+                            </button>
+                            <button onclick="showEventDetails(${event.id})" class="flex-1 bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                                <i class="fas fa-info-circle mr-1"></i>Detalhes
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    actionButtons = `
+                        <div class="flex gap-2">
+                            <button onclick="addInterest(${event.id})" class="flex-1 bg-red-500 text-white py-2 px-4 rounded-lg hover:bg-red-600 transition-colors text-sm">
+                                <i class="fas fa-heart mr-1"></i>Tenho Interesse
+                            </button>
+                            <button onclick="showEventDetails(${event.id})" class="flex-1 bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors text-sm">
+                                <i class="fas fa-info-circle mr-1"></i>Ver Detalhes
+                            </button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100">
+                                    <i class="${categoryIcons[event.category]} mr-2"></i>
+                                    ${categoryNames[event.category]}
+                                </span>
+                                <span class="text-sm text-gray-500">${formattedDate}</span>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">${event.name}</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">${event.description}</p>
+                            
+                            <div class="space-y-2 text-sm text-gray-600 mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock mr-2 text-purple-600"></i>
+                                    <span>${event.time}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2 text-purple-600"></i>
+                                    <span>${event.location}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-user mr-2 text-purple-600"></i>
+                                    <span>${event.organizer}</span>
+                                </div>
+                                ${event.pricing !== 'Não informado' ? `
+                                <div class="flex items-center">
+                                    <i class="fas fa-ticket-alt mr-2 text-purple-600"></i>
+                                    <span>${event.pricing}</span>
+                                </div>` : ''}
+                            </div>
+                            
+                            ${actionButtons}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Métodos de persistência
+            saveUsers() {
+                localStorage.setItem('eventhub_users', JSON.stringify(this.users));
+            }
+
+            saveEvents() {
+                localStorage.setItem('eventhub_events', JSON.stringify(this.events));
+            }
+
+            saveInterests() {
+                localStorage.setItem('eventhub_interests', JSON.stringify(this.interests));
+            }
+
+            saveNotifications() {
+                localStorage.setItem('eventhub_notifications', JSON.stringify(this.notifications));
+            }
+
+            // Métodos utilitários
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg text-white transform transition-all duration-300 ${
+                    type === 'success' ? 'bg-green-500' : 
+                    type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+                }`;
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+
+            closeModal(modalId) {
+                document.getElementById(modalId).classList.add('hidden');
+            }
+
+            showProfile() {
+                if (!this.currentUser) return;
+                
+                const profileContent = document.getElementById('profileContent');
+                const userInterests = this.interests.filter(i => i.userId === this.currentUser.id).length;
+                const userEvents = this.events.filter(e => e.createdBy === this.currentUser.id).length;
+                
+                profileContent.innerHTML = `
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Nome</label>
+                            <p class="text-gray-900">${this.currentUser.name}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Email</label>
+                            <p class="text-gray-900">${this.currentUser.email}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Telefone</label>
+                            <p class="text-gray-900">${this.currentUser.phone}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Objetivo</label>
+                            <p class="text-gray-900">${
+                                this.currentUser.objective === 'find' ? 'Encontrar eventos' :
+                                this.currentUser.objective === 'promote' ? 'Divulgar eventos' : 'Ambos'
+                            }</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 pt-4">
+                            <div class="text-center p-4 bg-purple-50 rounded-lg">
+                                <h4 class="font-semibold text-purple-800">Eventos de Interesse</h4>
+                                <p class="text-2xl font-bold text-purple-600">${userInterests}</p>
+                            </div>
+                            <div class="text-center p-4 bg-blue-50 rounded-lg">
+                                <h4 class="font-semibold text-blue-800">Eventos Criados</h4>
+                                <p class="text-2xl font-bold text-blue-600">${userEvents}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('profileModal').classList.remove('hidden');
+            }
+        }
+
+        // Instanciar a aplicação
+        const app = new EventHub();
+
+        // Funções globais para navegação
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            if (sectionId === 'events') {
+                app.loadEvents();
+            } else if (sectionId === 'my-events') {
+                showMyEventsTab('interested');
+            }
+        }
+
+        function showMyEventsTab(tab) {
+            // Atualizar tabs visuais
+            document.getElementById('interestedTab').className = tab === 'interested' 
+                ? 'px-6 py-3 text-purple-600 border-b-2 border-purple-600 font-semibold'
+                : 'px-6 py-3 text-gray-500 hover:text-purple-600 font-semibold';
+            
+            document.getElementById('createdTab').className = tab === 'created'
+                ? 'px-6 py-3 text-purple-600 border-b-2 border-purple-600 font-semibold'
+                : 'px-6 py-3 text-gray-500 hover:text-purple-600 font-semibold';
+            
+            app.loadMyEvents(tab);
+        }
+
+        function showLogin() {
+            app.closeModal('registerModal');
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function showRegister() {
+            app.closeModal('loginModal');
+            document.getElementById('registerModal').classList.remove('hidden');
+        }
+
+        function showProfile() {
+            app.showProfile();
+        }
+
+        function logout() {
+            app.logout();
+        }
+
+        function closeModal(modalId) {
+            app.closeModal(modalId);
+        }
+
+        function filterEvents(category) {
+            showSection('events');
+            document.getElementById('categoryFilter').value = category;
+            app.loadEvents(category);
+        }
+
+        function applyFilters() {
+            app.loadEvents();
+        }
+
+        function addInterest(eventId) {
+            app.addInterest(eventId);
+        }
+
+        function editEvent(eventId) {
+            app.editEvent(eventId);
+        }
+
+        function deleteEvent() {
+            app.deleteEvent();
+        }
+
+        function contactWhatsApp(phone, eventName, type) {
+            let message = '';
+            
+            if (type === 'participant') {
+                message = `Olá! Vi seu evento "${eventName}" no EventHub Brasil e tenho interesse em participar. Poderia me dar mais informações?`;
+            } else if (type === 'owner') {
+                message = `Olá! Sobre o evento "${eventName}" que criei no EventHub Brasil...`;
+            } else {
+                message = `Olá! Vi seu evento "${eventName}" no EventHub Brasil e gostaria de mais informações.`;
+            }
+            
+            const whatsappUrl = `https://wa.me/55${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function showEventDetails(eventId) {
+            const event = app.events.find(e => e.id === eventId);
+            if (!event) return;
+            
+            const hasInterest = app.currentUser && app.interests.find(i => 
+                i.userId === app.currentUser.id && i.eventId === eventId
+            );
+            
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl max-h-screen overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">${event.name}</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Descrição</h4>
+                            <p class="text-gray-600">${event.description}</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Data e Horário</h4>
+                                <p class="text-gray-600">${new Date(event.date).toLocaleDateString('pt-BR')} às ${event.time}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Organização</h4>
+                                <p class="text-gray-600">${event.organizer}</p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Localização</h4>
+                            <p class="text-gray-600">${event.location}</p>
+                        </div>
+                        
+                        ${event.pricing !== 'Não informado' ? `
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Valores</h4>
+                            <p class="text-gray-600">${event.pricing}</p>
+                        </div>` : ''}
+                        
+                        <div class="pt-6 flex gap-4">
+                            ${hasInterest ? `
+                                <div class="flex-1 bg-green-50 border border-green-200 rounded-lg p-3 text-center">
+                                    <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                                    <span class="text-green-700 font-semibold">Você tem interesse neste evento</span>
+                                </div>
+                            ` : `
+                                <button onclick="addInterest(${event.id}); this.closest('.fixed').remove();" class="flex-1 bg-red-500 text-white py-3 px-6 rounded-lg hover:bg-red-600 transition-colors">
+                                    <i class="fas fa-heart mr-2"></i>Tenho Interesse
+                                </button>
+                            `}
+                            <button onclick="contactWhatsApp('${event.whatsapp}', '${event.name}', 'participant')" class="flex-1 bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                            </button>
+                            <button onclick="shareEvent(${event.id})" class="flex-1 border border-purple-600 text-purple-600 py-3 px-6 rounded-lg hover:bg-purple-50 transition-colors">
+                                <i class="fas fa-share mr-2"></i>Compartilhar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        function shareEvent(eventId) {
+            const event = app.events.find(e => e.id === eventId);
+            if (!event) return;
+            
+            const shareText = `🎉 Confira este evento: ${event.name}\n📅 ${new Date(event.date).toLocaleDateString('pt-BR')} às ${event.time}\n📍 ${event.location}\n\n💬 Entre em contato: https://wa.me/55${event.whatsapp}\n\nVia EventHub Brasil`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: event.name,
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(shareText);
+                app.showNotification('Informações do evento copiadas!', 'success');
+            }
+        }
+
+        function showNotificationSettings() {
+            document.getElementById('notificationModal').classList.remove('hidden');
+        }
+
+        function saveNotificationSettings() {
+            if (!app.currentUser) return;
+            
+            const settings = {
+                emailEventDay: document.getElementById('emailEventDay').checked,
+                emailDayBefore: document.getElementById('emailDayBefore').checked,
+                emailWeekBefore: document.getElementById('emailWeekBefore').checked,
+                whatsappEventDay: document.getElementById('whatsappEventDay').checked,
+                whatsappDayBefore: document.getElementById('whatsappDayBefore').checked
+            };
+            
+            app.notifications[app.currentUser.id] = settings;
+            app.saveNotifications();
+            
+            app.closeModal('notificationModal');
+            app.showNotification('Configurações de notificação salvas!', 'success');
+        }
+
+        // Inicializar com a seção home
+        showSection('home');
+    </script>
+
+
+</body></html>
